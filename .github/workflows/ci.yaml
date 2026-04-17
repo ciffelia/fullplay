@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: macos-26
+    permissions:
+      contents: read
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: swift build
+        run: swift build -v -c release
+
+      - uses: actions/upload-artifact@v7
+        with:
+          path: .build/release/fullplay
+          archive: false
+          if-no-files-found: error
