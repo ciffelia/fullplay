@@ -1,0 +1,24 @@
+{
+  "configurations": [
+    {
+      "type": "swift",
+      "request": "launch",
+      "args": [],
+      "cwd": "${workspaceFolder:fullplay}",
+      "name": "Debug fullplay",
+      "target": "fullplay",
+      "configuration": "debug",
+      "preLaunchTask": "swift: Build Debug fullplay"
+    },
+    {
+      "type": "swift",
+      "request": "launch",
+      "args": [],
+      "cwd": "${workspaceFolder:fullplay}",
+      "name": "Release fullplay",
+      "target": "fullplay",
+      "configuration": "release",
+      "preLaunchTask": "swift: Build Release fullplay"
+    }
+  ]
+}
